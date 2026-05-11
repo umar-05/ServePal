@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServePal Full - Polished</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap');
+
+    *{box-sizing:border-box;margin:0;padding:0; -webkit-tap-highlight-color: transparent;}
+
+    :root{
+      --brand:#1A9668; --brand-light:#E8F7F2; --brand-mid:#5DCAA5; --brand-dark:#0D5C3E;
+      --surface:#ffffff; --surface2:#F8F9FA; --border:#EEEEEE; --border2:#E0E0E0;
+      --txt:#1A1A1A; --txt2:#666666; --txt3:#999999;
+      --radius:20px; --radius-sm:12px; --ff:'DM Sans', sans-serif;
+      --shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    body { background: #f0f2f5; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: var(--ff); }
+
+    .wrap{ background:#111; border-radius: 40px; padding: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); border: 4px solid #333; }
+
+    .phone{
+        background:var(--surface); border-radius:32px; overflow:hidden;
+        width: 350px; height: 700px; display:flex; flex-direction:column; position: relative;
+    }
+
+    /* System UI */
+    .sbar{ padding: 16px 24px 8px; display:flex; justify-content:space-between; align-items:center; z-index: 10; }
+    .sbar-time{ font-size:14px; font-weight:700; color:var(--txt); }
+    .notch { width: 100px; height: 25px; background: #000; border-radius: 20px; position: absolute; left: 50%; transform: translateX(-50%); top: 10px; }
+
+    /* Navigation & Transitions */
+    .hdr{ padding:10px 20px 12px; display:flex; align-items:center; gap:12px; }
+    .hdr-title{ font-size:17px; font-weight:700; color:var(--txt); flex:1; }
+    .back{ width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--txt); background:var(--surface2); transition: transform 0.1s; }
+    .back:active { transform: scale(0.9); }
+
+    .body{ padding:16px 20px; flex:1; overflow-y:auto; scrollbar-width: none; }
+    .body::-webkit-scrollbar { display: none; }
+
+    .screen { animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .hidden{ display:none!important; }
+
+    /* Components */
+    .hero{ background: linear-gradient(135deg, var(--brand), var(--brand-dark)); border-radius:var(--radius); padding:22px; margin-bottom:20px; color: #fff; box-shadow: 0 10px 20px rgba(26, 150, 104, 0.2); }
+    .hero-hi{ font-size:12px; opacity: 0.8; margin-bottom:4px; text-transform: uppercase; letter-spacing: 1px; }
+    .hero-bal{ font-size:32px; font-weight:700; font-family:'DM Mono'; margin-bottom: 4px; }
+    .hero-row{ display:flex; gap:10px; margin-top:20px; }
+    .hero-btn{ flex:1; background: rgba(255,255,255,0.2); border:none; border-radius:var(--radius-sm); padding:10px 4px; color:#fff; font-size:11px; font-weight:600; cursor:pointer; display:flex; flex-direction: column; align-items:center; gap:6px; transition: 0.2s; }
+    .hero-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.3); }
+
+    .sec-title{ font-size:11px; font-weight:700; color:var(--txt3); text-transform:uppercase; margin: 10px 0 12px; letter-spacing: 0.8px; }
+
+    .f-card{ display:flex; align-items:center; gap:12px; padding:14px; background:var(--surface); border-radius:var(--radius-sm); margin-bottom:10px; cursor:pointer; box-shadow: var(--shadow); transition: transform 0.1s; }
+    .f-card:active { transform: scale(0.98); }
+    .av{ border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; }
+
+    .tx{ display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom: 1px solid #f5f5f5; }
+    .tx-ico{ width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+    .inp-grp{ margin-bottom:18px; }
+    .inp-lbl{ font-size:11px; font-weight:700; color:var(--txt2); margin-bottom:6px; text-transform:uppercase; }
+    .inp{ width:100%; padding:14px; border:1px solid var(--border2); border-radius:var(--radius-sm); font-size:15px; background:var(--surface2); font-family:var(--ff); outline:none; }
+    .inp:focus{ border-color:var(--brand); background:#fff; }
+
+    .btn-main{ width:100%; padding:16px; background:var(--brand); color:#fff; border:none; border-radius:var(--radius-sm); font-size:15px; font-weight:700; cursor:pointer; transition: 0.2s; }
+    .btn-main:active { transform: scale(0.97); }
+    .btn-sec{ background:var(--surface2); color:var(--txt); border:1px solid var(--border2); margin-top:8px; display:flex; align-items:center; justify-content:center; gap:8px; }
+
+    /* QR Specific */
+    .qr-frame{ width:200px; height:200px; border:3px solid var(--brand); border-radius:24px; padding:15px; margin: 20px auto; display:flex; align-items:center; justify-content:center; position: relative; background: #fff; }
+    .scan-box{ width:220px; height:220px; border:2px dashed var(--brand); border-radius:24px; margin: 30px auto; display:flex; align-items:center; justify-content:center; background: var(--brand-light); color: var(--brand); font-size: 50px; }
+
+    /* Tabbar Glassmorphism */
+    .tabbar{ display:flex; border-top:1px solid var(--border); background: rgba(255,255,255,0.85); backdrop-filter: blur(15px); padding-bottom: 15px; }
+    .tab{ flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 4px; cursor:pointer; font-size:10px; font-weight: 600; color:var(--txt3); }
+    .tab.on{ color:var(--brand); }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+<div class="phone">
+    <div class="notch"></div>
+    <div class="sbar">
+      <span class="sbar-time">9:41</span>
+      <div class="sbar-icons"><i class="ti ti-chart-bar"></i> <i class="ti ti-wifi"></i> <i class="ti ti-battery-4"></i></div>
+    </div>
+
+    <div id="s-home" class="screen">
+      <div class="hdr">
+        <div class="hdr-title" style="font-size: 20px;">ServePal</div>
+        <div class="back" onclick="go('s-notif')"><i class="ti ti-bell"></i></div>
+        <div class="back" onclick="go('s-profile')" style="margin-left:4px"><i class="ti ti-user"></i></div>
+      </div>
+      <div class="body">
+        <div class="hero">
+          <div class="hero-hi">Wallet Balance</div>
+          <div class="hero-bal">RM 240.50</div>
+          <div class="hero-hi" style="margin-top:10px; opacity:1">Umar</div>
+          <div class="hero-row">
+            <button class="hero-btn" onclick="go('s-send')"><i class="ti ti-send"></i>Pay</button>
+            <button class="hero-btn" onclick="go('s-request')"><i class="ti ti-arrow-down-left"></i>Request</button>
+            <button class="hero-btn" onclick="go('s-qr')"><i class="ti ti-qrcode"></i>My QR</button>
+          </div>
+        </div>
+
+        <div class="sec-title">Quick Pay</div>
+        <div style="display:flex; gap:15px; margin-bottom:20px; overflow-x:auto; padding-bottom:10px;">
+            <div onclick="goPayTo('Hafiz','HF','#B5D4F4','#0C447C')" style="text-align:center; min-width:55px; cursor:pointer;">
+                <div class="av" style="width:50px;height:50px;background:#B5D4F4;color:#0C447C;margin-bottom:6px;">HF</div>
+                <span style="font-size:11px; font-weight:500;">Hafiz</span>
+            </div>
+            <div onclick="goPayTo('Sarah','SR','#F4C0D1','#72243E')" style="text-align:center; min-width:55px; cursor:pointer;">
+                <div class="av" style="width:50px;height:50px;background:#F4C0D1;color:#72243E;margin-bottom:6px;">SR</div>
+                <span style="font-size:11px; font-weight:500;">Sarah</span>
+            </div>
+            <div onclick="goPayTo('Danial','DN','#9FE1CB','#085041')" style="text-align:center; min-width:55px; cursor:pointer;">
+                <div class="av" style="width:50px;height:50px;background:#9FE1CB;color:#085041;margin-bottom:6px;">DN</div>
+                <span style="font-size:11px; font-weight:500;">Danial</span>
+            </div>
+        </div>
+
+        <div class="sec-title">Recent Transactions</div>
+        <div class="tx"><div class="tx-ico in" style="background:#E8F7F2; color:#0D5C3E;"><i class="ti ti-arrow-down-left"></i></div><div class="tx-info"><div class="tx-name">Hafiz</div><div class="tx-note">Lunch</div></div><div class="tx-amt" style="color:#0D5C3E;">+RM 15.00</div></div>
+        <div class="tx"><div class="tx-ico out" style="background:#FFF0ED; color:#C53030;"><i class="ti ti-arrow-up-right"></i></div><div class="tx-info"><div class="tx-name">Sarah</div><div class="tx-note">Grab</div></div><div class="tx-amt" style="color:#C53030;">-RM 8.50</div></div>
+      </div>
+    </div>
+
+    <div id="s-send" class="hidden screen">
+        <div class="hdr"><div class="back" onclick="go('s-home')"><i class="ti ti-chevron-left"></i></div><div class="hdr-title">Send Payment</div></div>
+        <div class="body">
+            <input class="inp" placeholder="Search friends or IDs..." style="margin-bottom:20px;">
+            <div class="sec-title">Saved Contacts</div>
+            <div class="f-card" onclick="goPayTo('Hafiz','HF','#B5D4F4','#0C447C')">
+                <div class="av" style="width:40px;height:40px;background:#B5D4F4;color:#0C447C;">HF</div>
+                <div style="flex:1"><div style="font-weight:600;font-size:14px;">Hafiz</div><div style="font-size:11px;color:var(--txt3)">DuitNow • 011-2345</div></div>
+                <div style="font-size:12px; font-weight:700; color:var(--brand)">PAY</div>
+            </div>
+            <div class="f-card" onclick="goPayTo('Sarah','SR','#F4C0D1','#72243E')">
+                <div class="av" style="width:40px;height:40px;background:#F4C0D1;color:#72243E;">SR</div>
+                <div style="flex:1"><div style="font-weight:600;font-size:14px;">Sarah</div><div style="font-size:11px;color:var(--txt3)">TnG • @sarah_s</div></div>
+                <div style="font-size:12px; font-weight:700; color:var(--brand)">PAY</div>
+            </div>
+            <button class="btn-main btn-sec" onclick="go('s-scan')"><i class="ti ti-scan"></i> Scan to Pay</button>
+        </div>
+    </div>
+
+    <div id="s-pay" class="hidden screen">
+        <div class="hdr"><div class="back" onclick="go('s-send')"><i class="ti ti-chevron-left"></i></div><div class="hdr-title">Confirm Transfer</div></div>
+        <div class="body">
+          <div style="display:flex; flex-direction:column; align-items:center; margin: 20px 0;">
+              <div class="av" id="pay-av" style="width:70px;height:70px;font-size:22px;margin-bottom:10px;"></div>
+              <div style="font-weight:700;font-size:18px;" id="pay-nm"></div>
+          </div>
+          <div class="inp-grp">
+            <div class="inp-lbl">Amount (RM)</div>
+            <input class="inp" style="font-size:32px; font-weight:700; text-align:center; color:var(--brand);" type="number" placeholder="0.00" id="amt-in">
+          </div>
+          <div class="inp-grp">
+            <div class="inp-lbl">Note</div>
+            <input class="inp" type="text" placeholder="What's this for?">
+          </div>
+          <button class="btn-main" onclick="doSuccess()">Send Now</button>
+        </div>
+    </div>
+
+    <div id="s-qr" class="hidden screen">
+        <div class="hdr"><div class="back" onclick="go('s-home')"><i class="ti ti-chevron-left"></i></div><div class="hdr-title">My QR Code</div></div>
+        <div class="body" style="text-align:center;">
+            <p style="font-size:12px; color:var(--txt2); margin-bottom:10px;">Show this to receive payments</p>
+            <div class="qr-frame">
+                <svg width="140" height="140" viewBox="0 0 130 130">
+                    <rect x="5" y="5" width="38" height="38" rx="5" fill="none" stroke="#1A9668" stroke-width="2.5"/>
+                    <rect x="12" y="12" width="24" height="24" rx="3" fill="#1A9668"/>
+                    <rect x="87" y="5" width="38" height="38" rx="5" fill="none" stroke="#1A9668" stroke-width="2.5"/>
+                    <rect x="94" y="12" width="24" height="24" rx="3" fill="#1A9668"/>
+                    <rect x="5" y="87" width="38" height="38" rx="5" fill="none" stroke="#1A9668" stroke-width="2.5"/>
+                    <rect x="12" y="94" width="24" height="24" rx="3" fill="#1A9668"/>
+                    <g fill="#1A9668" opacity="0.6">
+                        <rect x="55" y="5" width="5" height="5" rx="1"/><rect x="62" y="20" width="10" height="5"/><rect x="90" y="60" width="20" height="5"/>
+                    </g>
+                </svg>
+            </div>
+            <div style="font-weight:700; margin-bottom:4px;">Umar</div>
+            <div style="font-size:12px; color:var(--txt3); font-family:'DM Mono'; margin-bottom:30px;">@umar • servepal</div>
+            <div style="display:flex; gap:10px;">
+                <button class="hero-btn" style="background:var(--surface2); color:var(--txt); border:1px solid var(--border2);"><i class="ti ti-download"></i>Save</button>
+                <button class="hero-btn" style="background:var(--surface2); color:var(--txt); border:1px solid var(--border2);"><i class="ti ti-share"></i>Share</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="s-scan" class="hidden screen">
+        <div class="hdr"><div class="back" onclick="go('s-send')"><i class="ti ti-chevron-left"></i></div><div class="hdr-title">Scan QR</div></div>
+        <div class="body" style="text-align:center;">
+            <div class="scan-box"><i class="ti ti-scan"></i></div>
+            <p style="font-size:13px; color:var(--txt2); line-height:1.5;">Align the QR code within the frame to pay instantly.</p>
+        </div>
+    </div>
+
+    <div id="s-notif" class="hidden screen">
+        <div class="hdr"><div class="back" onclick="go('s-home')"><i class="ti ti-chevron-left"></i></div><div class="hdr-title">Notifications</div></div>
+        <div class="body">
+            <div class="tx"><div class="tx-ico in" style="background:var(--brand-light);"><i class="ti ti-arrow-down-left"></i></div><div class="tx-info"><div class="tx-name">Hafiz sent you RM 15</div><div class="tx-note">2 hours ago</div></div></div>
+            <div class="tx"><div class="tx-ico" style="background:var(--surface2); color:var(--brand);"><i class="ti ti-user-plus"></i></div><div class="tx-info"><div class="tx-name">Danial added you</div><div class="tx-note">Yesterday</div></div></div>
+        </div>
+    </div>
+
+    <div id="s-success" class="hidden screen">
+        <div class="body" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+            <div style="width:80px; height:80px; border-radius:50%; background:var(--brand-light); color:var(--brand); display:flex; align-items:center; justify-content:center; font-size:40px; margin-bottom:20px;"><i class="ti ti-check"></i></div>
+            <h2 style="margin-bottom:8px;">Sent!</h2>
+            <div style="font-size:32px; font-weight:700; color:var(--brand); font-family:'DM Mono'; margin-bottom:40px;" id="succ-amt"></div>
+            <button class="btn-main" onclick="go('s-home')">Back Home</button>
+        </div>
+    </div>
+
+    <div id="s-request" class="hidden screen">
+        <div class="hdr"><div class="back" onclick="go('s-home')"><i class="ti ti-chevron-left"></i></div><div class="hdr-title">Request Money</div></div>
+        <div class="body">
+            <div class="inp-grp"><div class="inp-lbl">From</div><input class="inp" placeholder="Search friend name..."></div>
+            <div class="inp-grp"><div class="inp-lbl">Amount (RM)</div><input class="inp" type="number" placeholder="0.00"></div>
+            <button class="btn-main">Send Request</button>
+        </div>
+    </div>
+
+    <div id="s-profile" class="hidden screen">
+        <div class="hdr"><div class="back" onclick="go('s-home')"><i class="ti ti-chevron-left"></i></div><div class="hdr-title">My Profile</div></div>
+        <div class="body">
+            <div style="text-align:center; margin-bottom:30px;">
+                <div class="av" style="width:80px; height:80px; background:var(--brand-light); color:var(--brand); font-size:30px; margin:0 auto 10px;">UM</div>
+                <div style="font-weight:700; font-size:18px;">Umar</div>
+                <div style="font-size:12px; color:var(--txt3);">Member since 2024</div>
+            </div>
+            <div class="f-card"><i class="ti ti-shield-check" style="color:var(--brand)"></i><div style="flex:1; font-weight:600;">Security Settings</div><i class="ti ti-chevron-right"></i></div>
+            <div class="f-card"><i class="ti ti-credit-card" style="color:var(--brand)"></i><div style="flex:1; font-weight:600;">Payment Methods</div><i class="ti ti-chevron-right"></i></div>
+            <button class="btn-main btn-sec" style="color:#C53030; border-color:#FED7D7;">Log Out</button>
+        </div>
+    </div>
+
+    <div class="tabbar" id="tbar">
+      <div class="tab on" onclick="go('s-home');st(this)"><i class="ti ti-smart-home"></i><span>Home</span></div>
+      <div class="tab" onclick="go('s-send');st(this)"><i class="ti ti-send"></i><span>Pay</span></div>
+      <div class="tab" onclick="go('s-scan');st(this)"><i class="ti ti-qrcode"></i><span>Scan</span></div>
+      <div class="tab" onclick="go('s-request');st(this)"><i class="ti ti-arrow-down-left"></i><span>Request</span></div>
+      <div class="tab" onclick="go('s-profile');st(this)"><i class="ti ti-user"></i><span>Me</span></div>
+    </div>
+</div>
+</div>
+
+<script>
+let curPay = {name:'Hafiz'};
+
+function go(id){
+  const screens = document.querySelectorAll('.phone > .screen');
+  screens.forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function st(el){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function goPayTo(name, init, bg, fg){
+  curPay = {name, init, bg, fg};
+  document.getElementById('pay-nm').textContent = name;
+  const av = document.getElementById('pay-av');
+  av.textContent = init; av.style.background = bg; av.style.color = fg;
+  document.getElementById('amt-in').value = '';
+  go('s-pay');
+}
+
+function doSuccess(){
+  const amt = parseFloat(document.getElementById('amt-in').value) || 0;
+  document.getElementById('succ-amt').textContent = 'RM ' + amt.toFixed(2);
+  go('s-success');
+}
+</script>
+
+</body>
+</html>
